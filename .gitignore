@@ -1,0 +1,13 @@
+# Ignore all executable files
+*.exe
+
+# Ignore object files
+*.o
+*.obj
+
+# Ignore debug files
+*.pdb
+*.ilk
+
+# Ignore VS Code temporary files (optional)
+.vscode/
