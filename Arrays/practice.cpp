@@ -4,59 +4,53 @@
 
 using namespace std;
 
+
+void merge(int st,int mid,int end,vector<int>& arr){
+  vector<int> temp;
+  int i=st;
+  int j=mid+1;
+
+  while(i<=mid&&j<=end){
+    if(arr[i]<arr[j]) {
+      temp.push_back(arr[i]);
+      i++;
+    }else{
+      temp.push_back(arr[j]);
+      j++;
+    }
+  }
+
+  while(i<=mid){
+    temp.push_back(arr[i]);
+    i++;
+  }
+  while(j<=end){
+    temp.push_back(arr[j]);
+    j++;
+  }
+
+  for(int idx=0;idx<temp.size();idx++){
+    arr[idx+st]=temp[idx];
+  }
+
+}
+
+void mergeSort(int st,int end,vector<int> &arr){
+  if(st<end){
+int mid =(st+end)/2;
+mergeSort(st,mid,arr);
+mergeSort(mid+1,end,arr);
+merge(st,mid,end,arr);
+  }}
+
+
 int main(){
-  vector<int> A = {2,4,3,4,5,6};
-  vector<int> B = {2,3,1,8,9,7,5,5};
-  vector<int> unionArr;
-  int i=0,j=0;
-  
-  sort(A.begin(),A.end());
-  sort(B.begin(),B.end());
-  
-  while(i<A.size() && B.size()){
-   
-   if(i>0 && A[i] == A[i-1]){
-    i++;
-    continue;
-   } 
+  vector<int> arr = {5,4,1,9,10,2};
+  mergeSort(0,arr.size()-1,arr);
 
-   if(j>0 && B[j] == B[j-1]){
-     j++;
-     continue;
-   }
-    
-  
-   if(A[i]>B[j]){
-    // unionArr.push_back(B[j]);
-    j++;
-   }else if(A[i]<B[j]){
-    // unionArr.push_back(A[i]);
-    i++;
-   }else{
-    unionArr.push_back(A[i]);
-    i++;
-    j++;
-   }
+  for(int x:arr){
+    cout<<x<<" ";
   }
-
-//    while(i<A.size()){
-//     if(i==0 || A[i] != A[i-1]){
-//         unionArr.push_back(A[i]);
-//     }
-//     i++;
-//    }
-
-//    while(j<B.size()){
-//     if(j==0 || B[j] != B[j-1]){
-//         unionArr.push_back(B[j]);
-//     }
-//     j++;
-//    } 
-
-  for(int i:unionArr){
-     cout<<i<<" ";
-  }
-  
   return 0;
     
 }
